@@ -173,30 +173,26 @@
     .juego-recuerdo .marco-fotos { width: 36% !important; }
   }
 
-  /* Cinco tarjetas */
+  /* =====================================================
+     5 JUEGOS (con Fútbol chapas)
+     ===================================================== */
   @media (orientation: landscape) {
     .juegos { width: min(1880px, 100%) !important; gap: clamp(10px, 1.4vw, 30px) !important; }
+    .juego { flex: 1 1 0 !important; min-width: 0; padding-left: clamp(8px, 1vw, 20px) !important; padding-right: clamp(8px, 1vw, 20px) !important; }
     .nombre-juego { font-size: clamp(18px, min(4.2vh, 1.75vw), 60px) !important; }
     .desc { font-size: clamp(12px, min(2vh, 1.05vw), 26px) !important; }
-    .jugar { font-size: clamp(16px, min(3.4vh, 1.8vw), 46px) !important; }
+    .jugar { font-size: clamp(16px, min(3.2vh, 1.8vw), 44px) !important; }
     .record { font-size: clamp(11px, min(1.8vh, .95vw), 24px) !important; }
     .juego-recuerdo .marco-fotos { width: min(100%, calc(22vh * 4 / 3)) !important; }
   }
   @media (orientation: portrait) {
-    /* en vertical: dos columnas y el Recuerdo a lo ancho */
-    .juegos { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(10px, 1.6vh, 24px) !important; width: 100% !important; }
-    .juego { flex-direction: column !important; max-width: none !important; width: auto !important; min-width: 0; text-align: center !important; gap: clamp(4px, .8vh, 12px) !important; padding: clamp(8px, 1.2vh, 18px) !important; }
-    .info .jugar { font-size: clamp(16px, 2.4vh, 40px) !important; padding: clamp(6px, 1vh, 16px) !important; }
-    .info .record { font-size: clamp(11px, 1.3vh, 22px) !important; }
-    .juego .dibujo { width: 100% !important; max-height: 10vh !important; height: 10vh !important; }
-    .juego .info { align-items: center !important; width: 100%; margin-left: 0 !important; }
-    .juego .desc { display: block !important; font-size: clamp(11px, 1.4vh, 24px) !important; }
-    .info .nombre-juego { font-size: clamp(16px, min(2.6vh, 4.6vw), 52px) !important; white-space: nowrap; }
-    .titulo { font-size: clamp(26px, min(4.4vh, 8vw), 80px) !important; }
-    .juego-recuerdo { grid-column: 1 / -1; flex-direction: row !important; align-items: center !important; }
-    .juego-recuerdo .marco-fotos { width: 46% !important; height: auto !important; max-height: none !important; }
-    .juego-recuerdo .info { padding-top: 0 !important; background: none !important; }
-    .logo { height: 7vh !important; }
+    .juegos { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(10px, 1.6vh, 26px) !important; width: 100% !important; }
+    .juego { flex-direction: column !important; text-align: center !important; width: auto !important; max-width: none !important; }
+    .juego .dibujo { width: 100% !important; height: 10vh !important; max-height: 10vh !important; }
+    .juego-recuerdo { grid-column: 1 / -1; flex-direction: row !important; }
+    .juego-recuerdo .marco-fotos { width: 36% !important; height: auto !important; max-height: none !important; }
+    .info .jugar { font-size: clamp(16px, 2.4vh, 40px) !important; }
+    .info .nombre-juego { font-size: clamp(18px, min(3vh, 4.6vw), 56px) !important; }
   }
 </style>
 </head>
@@ -312,27 +308,42 @@
       </div>
     </a>
 
-    <a class="juego" href="airhockey-ferreteria.html" data-partidas="airhockeyPartidas">
-      <svg class="dibujo" viewBox="0 0 400 300" aria-hidden="true" shape-rendering="crispEdges">
-        <rect x="20" y="40" width="360" height="220" fill="#3a0000"/>
-        <rect x="26" y="46" width="348" height="208" fill="#120000"/>
-        <rect x="26" y="46" width="174" height="208" fill="#2a0000"/><rect x="200" y="46" width="174" height="208" fill="#2a2000"/>
-        <rect x="198" y="46" width="4" height="208" fill="#ffffff" opacity=".4"/>
-        <rect x="20" y="110" width="8" height="80" fill="#000"/><rect x="372" y="110" width="8" height="80" fill="#000"/>
-        <rect x="26" y="110" width="4" height="80" fill="#ff2a2a"/><rect x="370" y="110" width="4" height="80" fill="#ffd34d"/>
-        <circle cx="200" cy="150" r="40" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="4"/>
-        <circle cx="100" cy="156" r="30" fill="#7a0000"/><circle cx="100" cy="150" r="30" fill="#ff2a2a"/><circle cx="100" cy="150" r="13" fill="#ff8a8a"/>
-        <circle cx="310" cy="136" r="30" fill="#7a5a00"/><circle cx="310" cy="130" r="30" fill="#ffd34d"/><circle cx="310" cy="130" r="13" fill="#fff1b0"/>
-        <circle cx="236" cy="178" r="15" fill="#6d7378"/><circle cx="234" cy="175" r="15" fill="#d3d8dc"/><circle cx="234" cy="175" r="6" fill="#111"/>
-        <rect x="200" y="176" width="10" height="6" fill="#ff5050" opacity=".6"/><rect x="186" y="178" width="8" height="5" fill="#ff5050" opacity=".35"/>
+    <a class="juego juego-chapas" href="chapas-ferreteria.html">
+      <svg class="dibujo" viewBox="0 0 400 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="ch-brillo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+          <clipPath id="ch-cara1"><circle cx="150" cy="170" r="41"/></clipPath>
+          <clipPath id="ch-cara2"><circle cx="292" cy="112" r="41"/></clipPath>
+        </defs>
+        <!-- campo -->
+        <rect x="14" y="40" width="372" height="236" fill="#e9eaeb"/>
+        <rect x="26" y="52" width="348" height="212" fill="#23964a"/>
+        <g fill="#1f8a43"><rect x="61" y="52" width="35" height="212"/><rect x="131" y="52" width="35" height="212"/><rect x="200" y="52" width="35" height="212"/><rect x="270" y="52" width="35" height="212"/><rect x="340" y="52" width="34" height="212"/></g>
+        <g fill="none" stroke="#fff" stroke-width="3"><rect x="28" y="54" width="344" height="208"/><line x1="200" y1="54" x2="200" y2="262"/><circle cx="200" cy="158" r="30"/><rect x="28" y="108" width="52" height="100"/><rect x="320" y="108" width="52" height="100"/></g>
+        <rect x="14" y="132" width="12" height="52" fill="#222"/><rect x="374" y="132" width="12" height="52" fill="#222"/>
+        <!-- chapa 1 -->
+        <ellipse cx="156" cy="180" rx="50" ry="48" fill="#000" opacity=".45"/>
+        <circle cx="150" cy="170" r="50" fill="#b9bec3" stroke="#6a6f74" stroke-width="5" stroke-dasharray="6 4"/>
+        <g clip-path="url(#ch-cara1)"><rect x="100" y="120" width="100" height="100" fill="#ff1a1a"/><rect x="118" y="120" width="12" height="100" fill="#fff"/><rect x="142" y="120" width="12" height="100" fill="#fff"/><rect x="166" y="120" width="12" height="100" fill="#fff"/><circle cx="150" cy="170" r="41" fill="url(#ch-brillo)"/></g>
+        <text x="150" y="182" font-family="system-ui, Arial" font-weight="900" font-size="38" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke">9</text>
+        <!-- chapa 2 -->
+        <ellipse cx="298" cy="122" rx="50" ry="48" fill="#000" opacity=".45"/>
+        <circle cx="292" cy="112" r="50" fill="#b9bec3" stroke="#6a6f74" stroke-width="5" stroke-dasharray="6 4"/>
+        <g clip-path="url(#ch-cara2)"><rect x="242" y="62" width="100" height="100" fill="#1d4fa3"/><circle cx="292" cy="112" r="41" fill="url(#ch-brillo)"/></g>
+        <text x="292" y="124" font-family="system-ui, Arial" font-weight="900" font-size="38" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke">10</text>
+        <!-- balón y flecha -->
+        <line x1="198" y1="200" x2="248" y2="214" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="262,218 240,224 246,204" fill="#ffd34d"/>
+        <circle cx="210" cy="204" r="14" fill="#fff" stroke="#333" stroke-width="2"/><polygon points="210,198 216,202 214,209 206,209 204,202" fill="#151515"/>
       </svg>
       <div class="info">
-        <div class="nombre-juego">Air hockey</div>
-        <div class="desc">Para 2 jugadores:<br>uno a cada lado de la pantalla.</div>
-        <div class="record" data-record-air>👥 2 jugadores</div>
+        <div class="nombre-juego">Fútbol chapas</div>
+        <div class="desc">Equipos de LaLiga.<br>1 o 2 jugadores, 5 minutos.</div>
+        <div class="record" id="record-chapas">⚽ 1 o 2 jugadores</div>
         <div class="jugar">▶ Jugar</div>
       </div>
     </a>
+
     <a class="juego juego-recuerdo" href="recuerdo.html#foto">
       <div class="dibujo marco-fotos" id="marco-fotos">
         <svg class="sin-fotos" viewBox="0 0 400 300" aria-hidden="true" shape-rendering="crispEdges">
@@ -633,11 +644,6 @@ const fotosGoogle = (function () {
   document.addEventListener("fotos-subidas", cargar);
   setInterval(siguiente, 4500);
 })();
-</script>
-
-<script>
-/* Partidas de air hockey jugadas en esta pantalla */
-(function () { try { const n = Number(localStorage.getItem("airhockeyPartidas")) || 0; if (n) document.querySelector("[data-record-air]").textContent = "👥 " + n + (n === 1 ? " partida jugada" : " partidas jugadas"); } catch (e) {} })();
 </script>
 </body>
 </html>
