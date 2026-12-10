@@ -315,15 +315,16 @@
     text-shadow: 2px 2px 0 #b00000, 4px 4px 0 #700000, 0 0 .4em rgba(255,0,0,.6); line-height: 1.05; }
   .titulo-equipos small { display: block; font-size: .5em; color: #ffb0b0; text-shadow: none; font-style: normal; margin-top: .3em; }
   .rejilla-equipos { flex: 1 1 auto; min-height: 0; width: min(1700px, 100%); display: grid; gap: clamp(8px, 1.4vmin, 18px);
-    grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+    grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
   .equipo { display: flex; align-items: center; gap: clamp(8px, 1.4vmin, 18px); padding: clamp(6px, 1.2vmin, 16px); min-height: 0; text-align: left;
-    background: linear-gradient(90deg, rgba(50,0,0,.9), rgba(15,0,0,.9)); color: #fff; font-weight: 900; font-size: clamp(14px, min(2.6vh, 1.6vw), 32px); line-height: 1.05;
+    background: linear-gradient(90deg, rgba(50,0,0,.9), rgba(15,0,0,.9)); color: #fff; font-weight: 900; font-size: clamp(13px, min(2.4vh, 1.35vw), 30px); line-height: 1.05;
     border-style: solid; border-width: 6px; border-image: var(--px-panel) 2 / 6px stretch; background-clip: padding-box; }
   .equipo:active { transform: translateY(3px); }
   .equipo:disabled { opacity: .25; }
   .equipo.elegido { border-image: var(--px-rojo) 2 / 6px stretch; background: linear-gradient(90deg, #8a0000, #3a0000); background-clip: padding-box; }
-  .equipo .mini { flex: none; width: clamp(28px, 6.5vmin, 80px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px rgba(0,0,0,.55), 0 0 0 5px rgba(255,255,255,.35); }
-  .equipo .nom-eq { min-width: 0; overflow-wrap: anywhere; }
+  .equipo .mini { flex: none; width: clamp(26px, 6vmin, 76px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px rgba(0,0,0,.55), 0 0 0 5px rgba(255,255,255,.35); }
+  .equipo { flex-direction: column; justify-content: center; text-align: center; }
+  .equipo .nom-eq { min-width: 0; overflow-wrap: normal; hyphens: none; }
   .botones-equipos { display: flex; gap: clamp(10px, 2vmin, 30px); }
   .botones-equipos .boton-grande { font-size: clamp(18px, 3vmin, 36px); padding: .45em 1.2em; }
   @media (orientation: portrait) {
@@ -400,7 +401,7 @@
   <div class="centro">
     <img class="logo logo-inicio" alt="Ferretería Vert, fundada el 1846">
     <div class="cabecera"><h1 class="titulo-retro">FÚTBOL CHAPAS</h1></div>
-    <p class="sub">Partidos de <b>5 minutos</b> con los equipos de LaLiga</p>
+    <p class="sub">Partidos de <b>5 minutos</b> con los países del Raval</p>
     <div class="botones-inicio">
       <button class="boton-inicio" id="un-jugador">▶ 1 jugador</button>
       <button class="boton-inicio" id="dos-jugadores">▶▶ 2 jugadores</button>
@@ -470,53 +471,145 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3UAAAHKCAYAAACkDWKp
 document.querySelectorAll("img.logo").forEach(i => i.src = LOGO);
 
 /* =====================================================
-   EQUIPOS DE LALIGA 2026/27
-   Para cambiar un jugador: edita el dorsal y el nombre.
-   Orden: portero, 2 defensas, 2 centrocampistas, 2 delanteros.
-   c1/c2 = colores de la chapa; dibujo: "lisa", "rayas", "banda" (horizontal) o "franja" (diagonal)
+   SELECCIONES: los países de los vecinos del Raval
+   codigo = lo que va escrito en cada chapa y la bandera que se dibuja
    ===================================================== */
 const EQUIPOS = [
-  { nombre: "Alavés", c1: "#1d4fa3", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#151515", c2: "#ff7a00", dibujo: "lisa" },
-    jugadores: [[1, "Sivera"], [5, "Garcés"], [14, "Tenaglia"], [8, "A. Blanco"], [6, "Guevara"], [15, "Boyé"], [9, "Mariano"]] },
-  { nombre: "Athletic Club", c1: "#d0021b", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#1b1b1b", c2: "#d0021b", dibujo: "lisa" },
-    jugadores: [[1, "Unai Simón"], [14, "Laporte"], [4, "Paredes"], [8, "Sancet"], [18, "Jauregizar"], [10, "Nico Williams"], [9, "Iñaki Williams"]] },
-  { nombre: "Atlético de Madrid", c1: "#cb3524", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#1b2a5c", c2: "#cb3524", dibujo: "lisa" },
-    jugadores: [[13, "Oblak"], [2, "Giménez"], [22, "Grimaldo"], [6, "Koke"], [10, "Baena"], [19, "J. Álvarez"], [9, "Sørloth"]] },
-  { nombre: "Barcelona", c1: "#a50044", c2: "#004d98", dibujo: "rayas", alt: { c1: "#f7c600", c2: "#a50044", dibujo: "lisa" },
-    jugadores: [[1, "Joan García"], [5, "Cubarsí"], [23, "Koundé"], [8, "Pedri"], [21, "De Jong"], [10, "Lamine"], [11, "Raphinha"]] },
-  { nombre: "Celta", c1: "#8ac3ee", c2: "#ffffff", dibujo: "lisa", alt: { c1: "#b5122b", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Bayındır"], [2, "Starfelt"], [3, "Marcos Alonso"], [6, "Ilaix Moriba"], [23, "Hugo Álvarez"], [10, "Iago Aspas"], [7, "Borja Iglesias"]] },
-  { nombre: "Deportivo", c1: "#0045a6", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#151515", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Parreño"], [5, "Barcia"], [24, "Angeliño"], [8, "Villares"], [21, "Soriano"], [10, "Yeremay"], [7, "Aubameyang"]] },
-  { nombre: "Elche", c1: "#ffffff", c2: "#0b7a3e", dibujo: "banda", alt: { c1: "#0b7a3e", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Dituro"], [23, "Chust"], [6, "Bigas"], [8, "Aguado"], [10, "Buonanotte"], [21, "Cepeda"], [9, "Ponce"]] },
-  { nombre: "Espanyol", c1: "#0072ce", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#151515", c2: "#0072ce", dibujo: "lisa" },
-    jugadores: [[13, "Dmitrovic"], [6, "Cabrera"], [23, "El Hilali"], [8, "Edu Expósito"], [10, "Pol Lozano"], [7, "Puado"], [19, "Kike García"]] },
-  { nombre: "Getafe", c1: "#005999", c2: "#ffffff", dibujo: "lisa", alt: { c1: "#e30613", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[13, "Soria"], [2, "Djené"], [5, "Abqar"], [6, "Mario Martín"], [11, "Terrats"], [10, "Satriano"], [9, "Mayoral"]] },
-  { nombre: "Levante", c1: "#b8002e", c2: "#004f9e", dibujo: "rayas", alt: { c1: "#ffffff", c2: "#b8002e", dibujo: "lisa" },
-    jugadores: [[13, "Ryan"], [2, "Mandi"], [22, "Toljan"], [8, "Olasagasti"], [10, "Carlos Álvarez"], [7, "Brugué"], [9, "Iván Romero"]] },
-  { nombre: "Málaga", c1: "#1e64b4", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#151515", c2: "#1e64b4", dibujo: "lisa" },
-    jugadores: [[1, "A. Herrero"], [3, "Puga"], [4, "Galilea"], [8, "Dotor"], [10, "Larrubia"], [24, "Lobete"], [9, "Chupe"]] },
-  { nombre: "Osasuna", c1: "#c8102e", c2: "#0a1f44", dibujo: "lisa", alt: { c1: "#ffffff", c2: "#0a1f44", dibujo: "lisa" },
-    jugadores: [[1, "S. Herrera"], [24, "Catena"], [23, "Bretones"], [6, "Torró"], [7, "Moncayola"], [10, "Aimar Oroz"], [17, "Budimir"]] },
-  { nombre: "Racing", c1: "#ffffff", c2: "#0b8a3e", dibujo: "lisa", alt: { c1: "#0b8a3e", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Eriksson"], [4, "Hernando"], [2, "Mantilla"], [20, "Canales"], [8, "G. Puerta"], [10, "Íñigo Vicente"], [11, "Andrés Martín"]] },
-  { nombre: "Rayo Vallecano", c1: "#ffffff", c2: "#e2001a", dibujo: "franja", alt: { c1: "#151515", c2: "#e2001a", dibujo: "franja" },
-    jugadores: [[13, "Batalla"], [24, "Lejeune"], [2, "Ratiu"], [23, "Ó. Valentín"], [8, "Unai López"], [7, "Isi"], [10, "Camello"]] },
-  { nombre: "Real Betis", c1: "#00954c", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#ffffff", c2: "#00954c", dibujo: "lisa" },
-    jugadores: [[1, "Valles"], [3, "Llorente"], [4, "Natan"], [21, "Marc Roca"], [22, "Isco"], [7, "Antony"], [9, "Cucho"]] },
-  { nombre: "Real Madrid", c1: "#ffffff", c2: "#1d2b5c", dibujo: "lisa", alt: { c1: "#3b1f5c", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Courtois"], [4, "Huijsen"], [16, "Konaté"], [5, "Bellingham"], [8, "Valverde"], [7, "Vinícius"], [10, "Mbappé"]] },
-  { nombre: "Real Sociedad", c1: "#0067b1", c2: "#ffffff", dibujo: "rayas", alt: { c1: "#f39200", c2: "#151515", dibujo: "lisa" },
-    jugadores: [[1, "Remiro"], [5, "Zubeldia"], [2, "Aramburu"], [18, "Carlos Soler"], [21, "Yangel Herrera"], [14, "Kubo"], [10, "Oyarzabal"]] },
-  { nombre: "Sevilla", c1: "#ffffff", c2: "#d00027", dibujo: "lisa", alt: { c1: "#d00027", c2: "#ffffff", dibujo: "lisa" },
-    jugadores: [[1, "Vlachodimos"], [4, "Kike Salas"], [23, "Marcão"], [6, "Agoumé"], [10, "Peque"], [11, "Rubén Vargas"], [16, "Isaac Romero"]] },
-  { nombre: "Valencia", c1: "#ffffff", c2: "#151515", dibujo: "lisa", alt: { c1: "#ff8200", c2: "#151515", dibujo: "lisa" },
-    jugadores: [[1, "Dimitrievski"], [5, "Tárrega"], [14, "Gayà"], [8, "Javi Guerra"], [18, "Pepelu"], [7, "Danjuma"], [9, "Hugo Duro"]] },
-  { nombre: "Villarreal", c1: "#ffd500", c2: "#005187", dibujo: "lisa", alt: { c1: "#005187", c2: "#ffd500", dibujo: "lisa" },
-    jugadores: [[1, "Luiz Júnior"], [12, "Renato Veiga"], [2, "Logan Costa"], [10, "Moleiro"], [18, "Pape Gueye"], [7, "Gerard Moreno"], [9, "Mikautadze"]] },
+  { nombre: "Catalunya", codigo: "CAT" },
+  { nombre: "España", codigo: "ESP" },
+  { nombre: "Pakistán", codigo: "PAK" },
+  { nombre: "Filipinas", codigo: "PHI" },
+  { nombre: "Bangladesh", codigo: "BAN" },
+  { nombre: "Marruecos", codigo: "MAR" },
+  { nombre: "Argelia", codigo: "ALG" },
+  { nombre: "Italia", codigo: "ITA" },
+  { nombre: "India", codigo: "IND" },
+  { nombre: "China", codigo: "CHN" },
+  { nombre: "Francia", codigo: "FRA" },
+  { nombre: "Alemania", codigo: "GER" },
+  { nombre: "Inglaterra", codigo: "ENG" },
+  { nombre: "Rumanía", codigo: "ROU" },
+  { nombre: "Suecia", codigo: "SWE" },
+  { nombre: "Estados Unidos", codigo: "USA" },
+  { nombre: "Rep. Dominicana", codigo: "DOM" },
+  { nombre: "México", codigo: "MEX" },
+  { nombre: "Cuba", codigo: "CUB" },
+  { nombre: "Honduras", codigo: "HON" },
+  { nombre: "Brasil", codigo: "BRA" },
+  { nombre: "Argentina", codigo: "ARG" },
+  { nombre: "Colombia", codigo: "COL" },
+  { nombre: "Venezuela", codigo: "VEN" },
+  { nombre: "Ecuador", codigo: "ECU" },
+  { nombre: "Perú", codigo: "PER" },
+  { nombre: "Bolivia", codigo: "BOL" },
+  { nombre: "Chile", codigo: "CHI" },
 ];
+// dorsales: portero, 2 defensas, 2 centrocampistas, 2 delanteros
+const DORSALES = [1, 4, 3, 8, 6, 10, 9];
+
+/* ---------- banderas (dibujadas, sin imágenes) ---------- */
+function estrella(c, x, y, r, puntas = 5, ang = -Math.PI / 2, interior = .4) {
+  c.beginPath();
+  for (let i = 0; i < puntas * 2; i++) {
+    const rr = i % 2 ? r * interior : r, a = ang + i * Math.PI / puntas;
+    c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
+  c.closePath(); c.fill();
+}
+const franjasH = (c, w, h, cols, pesos) => {
+  pesos = pesos || cols.map(() => 1); const t = pesos.reduce((a, b) => a + b); let y = 0;
+  cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(0, y, w, h * pesos[i] / t + .5); y += h * pesos[i] / t; });
+};
+const franjasV = (c, w, h, cols) => cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(w * i / cols.length, 0, w / cols.length + .5, h); });
+function media_luna(c, x, y, r, col, fondo, desp = .28) {
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.fillStyle = fondo; c.beginPath(); c.arc(x + r * desp, y - r * desp * .3, r * .82, 0, Math.PI * 2); c.fill();
+}
+const BANDERAS = {
+  CAT: (c, w, h) => franjasH(c, w, h, ["#fcdd09", "#da121a", "#fcdd09", "#da121a", "#fcdd09", "#da121a", "#fcdd09", "#da121a", "#fcdd09"]),
+  ESP: (c, w, h) => franjasH(c, w, h, ["#c60b1e", "#ffc400", "#c60b1e"], [1, 2, 1]),
+  PAK: (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w * .25, h); c.fillStyle = "#01411c"; c.fillRect(w * .25, 0, w * .75, h);
+    media_luna(c, w * .62, h * .52, h * .3, "#fff", "#01411c", .32); c.fillStyle = "#fff"; estrella(c, w * .72, h * .36, h * .09, 5, -Math.PI / 2 + .5); },
+  PHI: (c, w, h) => { franjasH(c, w, h, ["#0038a8", "#ce1126"]); c.fillStyle = "#fff"; c.beginPath(); c.moveTo(0, 0); c.lineTo(w * .45, h / 2); c.lineTo(0, h); c.fill();
+    c.fillStyle = "#fcd116"; estrella(c, w * .15, h / 2, h * .14, 8, 0, .55); },
+  BAN: (c, w, h) => { c.fillStyle = "#006a4e"; c.fillRect(0, 0, w, h); c.fillStyle = "#f42a41"; c.beginPath(); c.arc(w * .45, h / 2, h * .3, 0, Math.PI * 2); c.fill(); },
+  MAR: (c, w, h) => { c.fillStyle = "#c1272d"; c.fillRect(0, 0, w, h); c.strokeStyle = "#006233"; c.lineWidth = h * .05; c.lineJoin = "round";
+    c.beginPath(); for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; c.lineTo(w / 2 + Math.cos(a) * h * .26, h / 2 + Math.sin(a) * h * .26); } c.stroke(); },
+  ALG: (c, w, h) => { c.fillStyle = "#006233"; c.fillRect(0, 0, w / 2, h); c.fillStyle = "#fff"; c.fillRect(w / 2, 0, w / 2, h);
+    c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip();
+    c.fillStyle = "#d21034"; c.beginPath(); c.arc(w * .5, h / 2, h * .25, 0, Math.PI * 2); c.fill();
+    c.globalCompositeOperation = "destination-out"; c.beginPath(); c.arc(w * .56, h / 2, h * .2, 0, Math.PI * 2); c.fill(); c.restore();
+    c.save(); c.beginPath(); c.arc(w * .56, h / 2, h * .2, 0, Math.PI * 2); c.clip(); c.fillStyle = "#006233"; c.fillRect(0, 0, w / 2, h); c.fillStyle = "#fff"; c.fillRect(w / 2, 0, w / 2, h); c.restore();
+    c.fillStyle = "#d21034"; estrella(c, w * .58, h / 2, h * .1, 5, Math.PI); },
+  ITA: (c, w, h) => franjasV(c, w, h, ["#009246", "#fff", "#ce2b37"]),
+  IND: (c, w, h) => { franjasH(c, w, h, ["#ff9933", "#fff", "#138808"]); c.strokeStyle = "#000080"; c.lineWidth = h * .03;
+    c.beginPath(); c.arc(w / 2, h / 2, h * .12, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 12; c.moveTo(w / 2 - Math.cos(a) * h * .12, h / 2 - Math.sin(a) * h * .12); c.lineTo(w / 2 + Math.cos(a) * h * .12, h / 2 + Math.sin(a) * h * .12); } c.lineWidth = h * .012; c.stroke(); },
+  CHN: (c, w, h) => { c.fillStyle = "#de2910"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffde00"; estrella(c, w * .17, h * .27, h * .16);
+    [[.33, .1], [.4, .2], [.4, .35], [.33, .45]].forEach(([x, y]) => estrella(c, w * x, h * y, h * .055)); },
+  FRA: (c, w, h) => franjasV(c, w, h, ["#002654", "#fff", "#ed2939"]),
+  GER: (c, w, h) => franjasH(c, w, h, ["#000", "#dd0000", "#ffce00"]),
+  ENG: (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.fillStyle = "#ce1124"; c.fillRect(w / 2 - h * .1, 0, h * .2, h); c.fillRect(0, h * .4, w, h * .2); },
+  ROU: (c, w, h) => franjasV(c, w, h, ["#002b7f", "#fcd116", "#ce1126"]),
+  SWE: (c, w, h) => { c.fillStyle = "#006aa7"; c.fillRect(0, 0, w, h); c.fillStyle = "#fecc02"; c.fillRect(w * .31, 0, h * .2, h); c.fillRect(0, h * .4, w, h * .2); },
+  USA: (c, w, h) => { for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? "#fff" : "#b22234"; c.fillRect(0, h * i / 13, w, h / 13 + .5); }
+    c.fillStyle = "#3c3b6e"; c.fillRect(0, 0, w * .42, h * 7 / 13); c.fillStyle = "#fff";
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) estrella(c, w * .42 * (x + .5) / 6, h * 7 / 13 * (y + .5) / 5, h * .03); },
+  DOM: (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); const g = h * .1;
+    c.fillStyle = "#002d62"; c.fillRect(0, 0, w / 2 - g, h / 2 - g); c.fillRect(w / 2 + g, h / 2 + g, w, h);
+    c.fillStyle = "#ce1126"; c.fillRect(w / 2 + g, 0, w, h / 2 - g); c.fillRect(0, h / 2 + g, w / 2 - g, h); },
+  MEX: (c, w, h) => { franjasV(c, w, h, ["#006847", "#fff", "#ce1126"]); c.fillStyle = "#8c5a2b";
+    c.beginPath(); c.ellipse(w / 2, h * .5, h * .09, h * .12, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#2e7d32"; c.lineWidth = h * .025; c.beginPath(); c.arc(w / 2, h * .5, h * .16, Math.PI * .15, Math.PI * .85); c.stroke(); },
+  CUB: (c, w, h) => { franjasH(c, w, h, ["#002a8f", "#fff", "#002a8f", "#fff", "#002a8f"]); c.fillStyle = "#cf142b";
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(w * .43, h / 2); c.lineTo(0, h); c.fill(); c.fillStyle = "#fff"; estrella(c, w * .15, h / 2, h * .12); },
+  HON: (c, w, h) => { franjasH(c, w, h, ["#0073cf", "#fff", "#0073cf"]); c.fillStyle = "#0073cf";
+    [[0, 0], [-.12, -.06], [.12, -.06], [-.12, .06], [.12, .06]].forEach(([x, y]) => estrella(c, w * (.5 + x), h * (.5 + y), h * .045)); },
+  BRA: (c, w, h) => { c.fillStyle = "#009c3b"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffdf00";
+    c.beginPath(); c.moveTo(w * .08, h / 2); c.lineTo(w / 2, h * .1); c.lineTo(w * .92, h / 2); c.lineTo(w / 2, h * .9); c.fill();
+    c.fillStyle = "#002776"; c.beginPath(); c.arc(w / 2, h / 2, h * .22, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = h * .035; c.beginPath(); c.arc(w * .44, h * .9, h * .48, -Math.PI * .66, -Math.PI * .3); c.stroke(); },
+  ARG: (c, w, h) => { franjasH(c, w, h, ["#75aadb", "#fff", "#75aadb"]); c.fillStyle = "#f6b40e"; estrella(c, w / 2, h / 2, h * .13, 16, 0, .6); },
+  COL: (c, w, h) => franjasH(c, w, h, ["#fcd116", "#003893", "#ce1126"], [2, 1, 1]),
+  VEN: (c, w, h) => { franjasH(c, w, h, ["#ffcc00", "#00247d", "#cf142b"]); c.fillStyle = "#fff";
+    for (let i = 0; i < 8; i++) { const a = Math.PI * (1.15 + i * .7 / 7); estrella(c, w / 2 + Math.cos(a) * h * .26, h * .62 + Math.sin(a) * h * .26, h * .035); } },
+  ECU: (c, w, h) => { franjasH(c, w, h, ["#ffdd00", "#034ea2", "#ed1c24"], [2, 1, 1]);
+    c.fillStyle = "#7a4a1d"; c.beginPath(); c.ellipse(w / 2, h * .48, h * .1, h * .14, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#6ec1e4"; c.beginPath(); c.ellipse(w / 2, h * .5, h * .065, h * .09, 0, 0, Math.PI * 2); c.fill(); },
+  PER: (c, w, h) => franjasV(c, w, h, ["#d91023", "#fff", "#d91023"]),
+  BOL: (c, w, h) => franjasH(c, w, h, ["#d52b1e", "#f9e300", "#007934"]),
+  CHI: (c, w, h) => { franjasH(c, w, h, ["#fff", "#d52b1e"]); c.fillStyle = "#0039a6"; c.fillRect(0, 0, h / 2, h / 2); c.fillStyle = "#fff"; estrella(c, h / 4, h / 4, h * .12); },
+};
+function dibujarBandera(c, codigo, x, y, w, h) {
+  c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, w, h); c.clip();
+  (BANDERAS[codigo] || ((cc, ww, hh) => { cc.fillStyle = "#888"; cc.fillRect(0, 0, ww, hh); }))(c, w, h);
+  c.restore();
+}
+const urlBandera = {};
+function fondoMini(k) {          // círculo con la bandera para menús y marcador
+  if (!urlBandera[k.codigo]) {
+    const cv = document.createElement("canvas"); cv.width = 120; cv.height = 120;
+    const c = cv.getContext("2d"); dibujarBandera(c, k.codigo, -30, 0, 180, 120);
+    urlBandera[k.codigo] = cv.toDataURL();
+  }
+  return `center / cover url(${urlBandera[k.codigo]})`;
+}
+EQUIPOS.forEach(k => k.jugadores = DORSALES.map(n => [n, k.codigo]));
+
+/* =====================================================
+   PANTALLAS LED ALREDEDOR DEL CAMPO
+   El logo de Ferretería Vert sale siempre en la mitad de las pantallas.
+   Los demás anuncios rotan: cambia el texto y los colores aquí.
+   ===================================================== */
+const ANUNCIOS = [
+  { texto: "MERCAT DE LA BOQUERIA", color: "#ffffff", fondo: "#c8102e" },
+  { texto: "BAR MARSELLA", color: "#151515", fondo: "#7fd4c1" },
+  { texto: "GRANJA M. VIADER", color: "#ffe9b0", fondo: "#5a2d0c" },
+  { texto: "CASA ALMIRALL", color: "#f2d48a", fondo: "#1d1d1d" },
+  { texto: "FILMOTECA DE CATALUNYA", color: "#ffffff", fondo: "#e2001a" },
+  { texto: "MACBA", color: "#151515", fondo: "#ffffff" },
+];
+const SEGUNDOS_ANUNCIO = 8;
 
 /* =====================================================
    UTILIDADES
@@ -525,27 +618,12 @@ const $ = s => document.querySelector(s);
 const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const mezcla = (a, b, t) => { const A = hex(a), B = hex(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; };
 const oscuro = (c, t = .45) => mezcla(c, "#000000", t);
-function colorDominante(k) {
-  const a = hex(k.c1), b = hex(k.c2);
-  const p = k.dibujo === "rayas" ? .5 : k.dibujo === "lisa" ? .85 : .7;
-  return a.map((v, i) => v * p + b[i] * (1 - p));
-}
-function parecidos(k1, k2) {
-  const a = colorDominante(k1), b = colorDominante(k2);
-  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 130;
-}
-function fondoMini(k) {          // CSS para los circulitos de color
-  if (k.dibujo === "rayas") return `repeating-linear-gradient(90deg, ${k.c1} 0 22%, ${k.c2} 22% 40%)`;
-  if (k.dibujo === "banda") return `linear-gradient(${k.c1} 0 38%, ${k.c2} 38% 62%, ${k.c1} 62%)`;
-  if (k.dibujo === "franja") return `linear-gradient(135deg, ${k.c1} 0 38%, ${k.c2} 38% 60%, ${k.c1} 60%)`;
-  return `radial-gradient(${k.c1} 0 58%, ${k.c2} 60%)`;
-}
-
 /* =====================================================
    CAMPO Y FÍSICA (unidades del mundo)
    ===================================================== */
 const L = 1000, H = 640;            // terreno de juego
-const BORDE = 32;                    // grosor de las vallas (la portería va dentro)
+const BORDE = 34;                    // grosor de las vallas de los fondos (la portería va dentro)
+const BANDA = 54;                    // alto de las pantallas LED de los laterales
 const PORTERIA = 170;                // ancho de la boca de gol
 const FONDO_PORT = 30;               // profundidad de la red
 const R_CHAPA = 26, R_BALON = 12;
@@ -660,9 +738,9 @@ function abrirEquipos(m) {
 function pintarEquipos() {
   const paso = eleccion.length;
   $("#titulo-equipos").innerHTML = modo === 1
-    ? (paso === 0 ? "Elige tu equipo" : "Elige el rival<small>Juega la máquina</small>")
-    : (paso === 0 ? "Jugador 1: elige equipo<small>Atacará hacia " + (vertical() ? "arriba" : "la derecha") + "</small>"
-                  : "Jugador 2: elige equipo<small>Atacará hacia " + (vertical() ? "abajo" : "la izquierda") + "</small>");
+    ? (paso === 0 ? "Elige tu país" : "Elige el rival<small>Juega la máquina</small>")
+    : (paso === 0 ? "Jugador 1: elige país<small>Atacará hacia " + (vertical() ? "arriba" : "la derecha") + "</small>"
+                  : "Jugador 2: elige país<small>Atacará hacia " + (vertical() ? "abajo" : "la izquierda") + "</small>");
   const rej = $("#rejilla-equipos"); rej.innerHTML = "";
   EQUIPOS.forEach((k, i) => {
     const b = document.createElement("button");
@@ -684,13 +762,9 @@ $("#equipos-atras").onclick = () => { if (eleccion.length) { eleccion.pop(); pin
 $("#equipos-azar").onclick = () => { let i; do i = Math.floor(Math.random() * EQUIPOS.length); while (i === eleccion[0]); elegirEquipo(i); };
 
 /* ---------- partido ---------- */
-function kitDe(iA, iB) {
-  const a = EQUIPOS[iA], b = EQUIPOS[iB];
-  let kb = b;
-  if (parecidos(a, b)) kb = { ...b, ...b.alt };
-  if (parecidos(a, kb)) kb = { ...b, c1: "#151515", c2: "#ffd34d", dibujo: "lisa" };
-  return [a, kb];
-}
+// el borde dentado de la chapa distingue a los dos equipos (aunque las banderas se parezcan)
+const BORDES = [["#fff4c2", "#f2b705", "#7a5200"], ["#f2f2f2", "#a9aeb3", "#4a4f54"]];
+function kitDe(iA, iB) { return [EQUIPOS[iA], EQUIPOS[iB]]; }
 
 function empezarPartido(iA, iB) {
   const kits = kitDe(iA, iB);
@@ -896,7 +970,7 @@ const ctx = lienzo.getContext("2d", { desynchronized: true, alpha: false });
 let fondo = null, sprites = null, spriteBalon = null, sucio = true;
 let esc = 1, dpr = 1, rot = false, ancho = 0, alto = 0;
 const vertical = () => innerHeight > innerWidth;
-const MX = BORDE, MY = BORDE;      // márgenes del mundo dibujado
+const MX = BORDE, MY = BANDA;      // márgenes del mundo dibujado
 const WW = L + 2 * MX, WH = H + 2 * MY;
 
 function ajustar() {
@@ -929,21 +1003,17 @@ function transformarMundo(c) {   // deja el contexto dibujando en unidades del m
   c.translate(MX, MY);
 }
 
+let campoBase = null, turnoAnuncio = 0, anuncioT = 0;
+const imgLogo = new Image(); imgLogo.src = LOGO; imgLogo.onload = () => { if (campoBase) componerFondo(); };
 function pintarFondo() {
-  fondo = document.createElement("canvas");
-  fondo.width = lienzo.width; fondo.height = lienzo.height;
-  const c = fondo.getContext("2d");
-  c.fillStyle = "#000"; c.fillRect(0, 0, fondo.width, fondo.height);
+  campoBase = document.createElement("canvas");
+  campoBase.width = lienzo.width; campoBase.height = lienzo.height;
+  const c = campoBase.getContext("2d");
+  c.fillStyle = "#000"; c.fillRect(0, 0, campoBase.width, campoBase.height);
   transformarMundo(c);
   // vallas blancas
   c.fillStyle = "#d9dcdf"; c.fillRect(-MX, -MY, WW, WH);
   c.fillStyle = "#f4f5f6"; c.fillRect(-MX + 4, -MY + 4, WW - 8, WH - 8);
-  // publicidad de la tienda en las vallas
-  c.save();
-  c.fillStyle = "#e00000"; c.font = "900 italic 17px system-ui, Arial"; c.textAlign = "center"; c.textBaseline = "middle";
-  for (let x = 110; x < L; x += 260) { c.fillText("FERRETERIA VERT", x, -MY / 2); }
-  for (let x = 110; x < L; x += 260) c.fillText("FERRETERIA VERT", x, H + MY / 2);
-  c.restore();
   // césped (fieltro con franjas)
   const fr = 10;
   for (let i = 0; i < fr; i++) { c.fillStyle = i % 2 ? "#1f8a43" : "#23964a"; c.fillRect(i * L / fr, 0, L / fr + .5, H); }
@@ -989,9 +1059,54 @@ function pintarFondo() {
   // postes (encima de la línea)
   c.fillStyle = "#fff";
   for (const px of [0, L]) for (const py of [Y1, Y2]) { c.beginPath(); c.arc(px, py, 5, 0, Math.PI * 2); c.fill(); }
+  componerFondo();
 }
 
-function pintarChapa(k, num, nombre, R) {
+// paneles LED: 4 arriba y 4 abajo; la mitad lleva el logo de la tienda
+const PANELES = 4;
+function componerFondo() {
+  if (!campoBase) return;
+  if (!fondo || fondo.width !== campoBase.width || fondo.height !== campoBase.height) {
+    fondo = document.createElement("canvas"); fondo.width = campoBase.width; fondo.height = campoBase.height;
+  }
+  const c = fondo.getContext("2d");
+  c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(campoBase, 0, 0);
+  transformarMundo(c);
+  const alto = MY - 14, ancho = L / PANELES;
+  let n = 0;
+  for (const y0 of [-MY + 7, H + 7]) {
+    for (let i = 0; i < PANELES; i++) {
+      const x0 = i * ancho + 3, w = ancho - 6;
+      c.fillStyle = "#050505"; c.fillRect(x0 - 3, y0 - 3, w + 6, alto + 6);
+      if ((i + n + turnoAnuncio) % 2 === 0) {
+        c.fillStyle = "#000"; c.fillRect(x0, y0, w, alto);
+        if (imgLogo.complete && imgLogo.naturalWidth) {
+          const h = alto * .92, lw = h * imgLogo.naturalWidth / imgLogo.naturalHeight;
+          c.drawImage(imgLogo, x0 + (w - lw) / 2, y0 + (alto - h) / 2, lw, h);
+        }
+      } else {
+        const a = ANUNCIOS[(Math.floor((i + n * PANELES) / 2) + turnoAnuncio) % ANUNCIOS.length];
+        c.fillStyle = a.fondo; c.fillRect(x0, y0, w, alto);
+        c.fillStyle = a.color; c.textAlign = "center"; c.textBaseline = "middle";
+        let fs = alto * .5; c.font = `900 ${fs}px system-ui, Arial`;
+        const tw = c.measureText(a.texto).width;
+        if (tw > w * .9) { fs *= w * .9 / tw; c.font = `900 ${fs}px system-ui, Arial`; }
+        c.fillText(a.texto, x0 + w / 2, y0 + alto / 2 + fs * .05);
+      }
+      // rejilla de leds
+      c.fillStyle = "rgba(0,0,0,.28)";
+      for (let yy = y0; yy < y0 + alto; yy += 3) c.fillRect(x0, yy, w, 1);
+      for (let xx = x0; xx < x0 + w; xx += 3) c.fillRect(xx, y0, 1, alto);
+      const g = c.createLinearGradient(0, y0, 0, y0 + alto);
+      g.addColorStop(0, "rgba(255,255,255,.18)"); g.addColorStop(.45, "rgba(255,255,255,0)");
+      c.fillStyle = g; c.fillRect(x0, y0, w, alto);
+    }
+    n++;
+  }
+  sucio = true;
+}
+
+function pintarChapa(k, num, nombre, R, eqIdx) {
   const pad = Math.ceil(R * .35), tam = Math.ceil((R + pad) * 2 * dpr);
   const cv = document.createElement("canvas"); cv.width = cv.height = tam;
   const c = cv.getContext("2d");
@@ -1005,18 +1120,14 @@ function pintarChapa(k, num, nombre, R) {
     const a = i / (dientes * 2) * Math.PI * 2, rr = i % 2 ? R * .9 : R;
     c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
   }
+  const bc = BORDES[eqIdx];
   const gb = c.createLinearGradient(-R, -R, R, R);
-  gb.addColorStop(0, "#f2f2f2"); gb.addColorStop(.5, "#a9aeb3"); gb.addColorStop(1, "#5a5f64");
+  gb.addColorStop(0, bc[0]); gb.addColorStop(.5, bc[1]); gb.addColorStop(1, bc[2]);
   c.fillStyle = gb; c.fill();
-  // cara con los colores del equipo
+  // cara con la bandera
   const Rc = R * .82;
   c.save(); c.beginPath(); c.arc(0, 0, Rc, 0, Math.PI * 2); c.clip();
-  c.fillStyle = k.c1; c.fillRect(-R, -R, 2 * R, 2 * R);
-  c.fillStyle = k.c2;
-  if (k.dibujo === "rayas") for (let x = -Rc + Rc * .28; x < Rc; x += Rc * .56) c.fillRect(x, -R, Rc * .28, 2 * R);
-  else if (k.dibujo === "banda") c.fillRect(-R, -Rc * .22, 2 * R, Rc * .44);
-  else if (k.dibujo === "franja") { c.rotate(-Math.PI / 4); c.fillRect(-2 * R, -Rc * .2, 4 * R, Rc * .4); c.rotate(Math.PI / 4); }
-  else { c.lineWidth = Rc * .16; c.strokeStyle = k.c2; c.beginPath(); c.arc(0, 0, Rc - Rc * .08, 0, Math.PI * 2); c.stroke(); }
+  dibujarBandera(c, k.codigo, -Rc * 1.5, -Rc, Rc * 3, Rc * 2);
   // brillo
   const gl = c.createRadialGradient(-Rc * .4, -Rc * .5, 0, -Rc * .4, -Rc * .5, Rc * 1.3);
   gl.addColorStop(0, "rgba(255,255,255,.35)"); gl.addColorStop(.5, "rgba(255,255,255,0)"); gl.addColorStop(1, "rgba(0,0,0,.25)");
@@ -1055,7 +1166,7 @@ function pintarBalon(R) {
 }
 function prepararSprites() {
   sprites = new Map();
-  for (const b of P.mundo.c) if (!b.balon) sprites.set(b, pintarChapa(P.kit[b.eq], b.num, b.nombre, R_CHAPA * esc));
+  for (const b of P.mundo.c) if (!b.balon) sprites.set(b, pintarChapa(P.kit[b.eq], b.num, b.nombre, R_CHAPA * esc, b.eq));
   spriteBalon = pintarBalon(R_BALON * esc);
 }
 
@@ -1155,6 +1266,8 @@ function bucle(t) {
   const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t;
   if (!P || pantallaActual !== "partido") return;
   pulso += dt;
+  anuncioT += dt;
+  if (anuncioT > SEGUNDOS_ANUNCIO) { anuncioT = 0; turnoAnuncio++; componerFondo(); }
   if (P.estado === "intro" || P.estado === "gol") {
     P.espera -= dt;
     if (P.estado === "gol" && P.mundo.c.some(b => b.vx || b.vy)) { acum += dt; while (acum >= DT) { acum -= DT; paso(P.mundo); } sucio = true; }
